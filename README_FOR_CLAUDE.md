@@ -5,7 +5,7 @@ Paste this whole file into the new Claude, and attach the ZIP (index.html + img/
 ## What this is
 NCKLSTORE: a Georgian-language single-page online store for keyboards and mice.
 It is one self-contained `index.html` (HTML + CSS + JS, no backend) that loads product photos from `img/`.
-Currently 11 products:
+Currently 12 products (keyboards, mice, controllers):
 - Keyboards: Epomaker RT75 (₾179.99, was 289.99), Aula F75 (149.99 / 269.99), Epomaker Hack70 (159.99 / 229.99), Attack Shark R86HE Magnetic (179.99 / 319.99), Redragon EISA K768 PRO (149.99 / 219.99), Redragon TERRAFLARE K762 PRO (149.99 / 219.99), Kemove K98E (169.99 / 239.99)
 - Mice: Yunzii M2 (149.99 / 229.99), Yunzii M1 (89.99 / 129.99), ATK Blazing Sky Phantom (239.99 / 319.99), ATK Blazing Sky F1 V3 Ultimate+ Frosted (139.99 / 219.99)
 
@@ -50,3 +50,4 @@ Currently 11 products:
 - Coupon protection: codes are NCKL<pct>-XXXX-SSSS, signed for the % and the email; a coupon counts only if valid and its % has weight > 0. Each win is logged to the owner via FormSubmit. Owner check page: `#kupon`.
 - Added Kemove K98E (id k98e, 7 photos img/k98e-1..7.webp; photo 1 cut out). Specs from kemove.com product page + official infographics (size 390 × 140 mm, foam layers).
 - Added ATK Blazing Sky F1 V3 Ultimate+ (Frosted Edition), id f1v3, 2 photos. Weight shown as 38 g by owner's request (atk.store lists 41 ±3 g for Frosted). Ambiguous items (battery mAh, latency, MCU, switches, skates) omitted.
+- Added Controllers section (cat 'gp', #controllers, nav link) and GameSir T7 Pro Sugar Whirl (id t7pro, 129.99 / 249.99, 7 photos incl. video frame). Specs from gamesir.com. Hamburger menu breakpoint moved to 900px so the longer nav fits.
