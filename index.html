@@ -489,10 +489,6 @@ form input[aria-invalid="true"]{border-color:var(--err)}
     <div class="art a4" id="heroArt" aria-hidden="true"></div>
   </div>
 
-  <div class="filters" id="filters">
-    <div class="chips" id="chips" role="group" aria-label="ბრენდის ფილტრი"></div>
-    <div class="fmeta"><span id="resCount" aria-live="polite"></span><button type="button" class="link" id="clearAll" hidden>ყველას გასუფთავება</button></div>
-  </div>
 
   <section class="cat" id="keyboards">
     <div class="cat-head"><h2>კლავიატურები</h2><span id="kbCount"></span></div>
@@ -723,6 +719,7 @@ function nBrands(){return Object.keys(brands).length;}
 function anyFilter(){return !!(onlyFav||query||nBrands());}
 function match(p){return (!onlyFav||favs[p.id])&&(!nBrands()||brands[p.brand])&&(!query||(p.name+' '+p.brand+' '+p.tag).toLowerCase().indexOf(query)>-1);}
 function renderChips(){
+  if(!document.getElementById('chips'))return;
   var names=[];PRODUCTS.forEach(function(p){if(names.indexOf(p.brand)<0)names.push(p.brand);});
   document.getElementById('chips').innerHTML=names.map(function(n){return '<button type="button" class="chip" data-brand="'+esc(n)+'" aria-pressed="'+(!!brands[n])+'">'+esc(n)+(brands[n]?' ✕':'')+'</button>';}).join('')
     +(onlyFav?'<button type="button" class="chip" data-favchip aria-pressed="true">რჩეულები ✕</button>':'');
@@ -754,8 +751,8 @@ function render(){
   ha.onmouseenter=function(){heroHold=true;};ha.onmouseleave=function(){heroHold=false;};
   ha.onclick=function(e){if(e.target.closest('.cap'))return;try{location.hash='p-'+HERO[heroIdx].id;}catch(x){showPDP(HERO[heroIdx].id);}};
   var total=kb.length+ms.length+gp.length+hs.length;
-  document.getElementById('resCount').textContent=anyFilter()?(total+' შედეგი'):(total+' პროდუქტი');
-  document.getElementById('clearAll').hidden=!anyFilter();
+  var rc=document.getElementById('resCount');if(rc)rc.textContent=anyFilter()?(total+' შედეგი'):(total+' პროდუქტი');
+  var ca=document.getElementById('clearAll');if(ca)ca.hidden=!anyFilter();
   document.getElementById('favBtn').setAttribute('aria-pressed',onlyFav);
   document.getElementById('favN').textContent=Object.keys(favs).length||'';
   updBadge();
@@ -1071,7 +1068,7 @@ qEl.addEventListener('input',function(){
 });
 qClear.addEventListener('click',function(){qEl.value='';qClear.hidden=true;query='';render();qEl.focus();});
 document.getElementById('favBtn').addEventListener('click',function(){onlyFav=!onlyFav;render();});
-document.getElementById('clearAll').addEventListener('click',function(){query='';brands={};onlyFav=false;qEl.value='';qClear.hidden=true;render();});
+(document.getElementById('clearAll')||document.createElement('i')).addEventListener('click',function(){query='';brands={};onlyFav=false;qEl.value='';qClear.hidden=true;render();});
 
 /* menu, header, active section */
 var menuBtn=document.getElementById('menuBtn'),linksEl=document.getElementById('links');
