@@ -1,0 +1,52 @@
+# NCKLSTORE — handoff for another Claude
+
+Paste this whole file into the new Claude, and attach the ZIP (index.html + img/ folder).
+
+## What this is
+NCKLSTORE: a Georgian-language single-page online store for keyboards and mice.
+It is one self-contained `index.html` (HTML + CSS + JS, no backend) that loads product photos from `img/`.
+Currently 11 products:
+- Keyboards: Epomaker RT75 (₾179.99, was 289.99), Aula F75 (149.99 / 269.99), Epomaker Hack70 (159.99 / 229.99), Attack Shark R86HE Magnetic (179.99 / 319.99), Redragon EISA K768 PRO (149.99 / 219.99), Redragon TERRAFLARE K762 PRO (149.99 / 219.99), Kemove K98E (169.99 / 239.99)
+- Mice: Yunzii M2 (149.99 / 229.99), Yunzii M1 (89.99 / 129.99), ATK Blazing Sky Phantom (239.99 / 319.99), ATK Blazing Sky F1 V3 Ultimate+ Frosted (139.99 / 219.99)
+
+## First step for the new Claude
+1. Take `index.html` and the `img/` folder exactly as they are. Do NOT rewrite the site from scratch.
+2. Publish it as a web page/artifact (keep `img/...` relative paths working), or open it locally.
+3. Make further changes by editing `index.html` only. Product data lives in the `PRODUCTS` array.
+
+## Design and behaviour that must stay
+- Dark premium design: bg #0B0D12, cards #141821, accents #4D7CFE -> #8B5CF6 (gradient), single dark theme, reduced-motion respected.
+- Language: Georgian. Prices in ₾.
+- Logo "NCKLSTORE" (NCKL white + STORE accent), sticky header with nav: კლავიატურები / მაუსები / დაგვიკავშირდით / რჩეულები / cart, search box.
+- Hero with 2-second photo crossfade of products; the caption shows name + price and clicking opens that product.
+- Separate Keyboards and Mice sections; product cards with brand, name, price, struck-out old price, small red "აქცია" label top-left of the photo, discount % pill next to price, green "ახალი" dot label next to the brand, heart (favorites), "კალათაში" button.
+- Hover on a card: overlay with 3 short key specs and a "+ კალათაში" button.
+- Clicking a card opens a full Product Details Page at hash `#p-<id>` (e.g. `#p-rt75`): breadcrumbs, big gallery with thumbnails and arrows, click-to-zoom lightbox with +/- and arrows, price/discount, stock "მარაგშია" (all assumed in stock), description, key-facts grid, quantity +/-, add to cart, buy, favorites, full tech-spec list, related products. Browser Back returns to the same scroll position.
+- Cart drawer with a 3-step indicator (კალათა / მონაცემები / გაგზავნა), coupon support, checkout form with name, surname, address, phone, optional comment (no payment).
+- Order sending: tries an automatic email via FormSubmit to zarquanikolozi@gmail.com; if that fails, the screen offers "Gmail-ით გაგზავნა" (Gmail compose link), "WhatsApp-ით გაგზავნა" (wa.me/995568703660) and copy-text. There is no backend, so orders cannot be verified server-side.
+- Spin-the-wheel on first visit: email required; prize weights 10% = 90, 0% = 6, 5% = 2, 20% = 2, 30% = 0 (no odds shown to the user, plain font); the won percentage is applied to the cart automatically (no code entry); bottom-left button changes to "კუპონი −X% · გამოყენება" opening the cart. Limited to one spin per browser (localStorage).
+- Contact window: phone +995 568 703 660, email zarquanikolozi@gmail.com.
+- Trust block above the footer (no payment needed, exact specs, we will call, help).
+- Favorites, search, filters; cart/favorites/spin state in localStorage (always wrapped in try/catch).
+
+## Rules we followed for product content
+- Specs are copied from official product pages; contradictory or unstated items are omitted rather than guessed.
+- Photos are cut out (background removed) where the original had a plain background; infographic/lifestyle photos stay as originals.
+- Old (crossed-out) prices were set by the shop owner's request.
+
+## Open items / ideas
+- Real stock status per product (add `stock:false` to a product to show "out of stock").
+- Real prices for items that were placeholders earlier, and real delivery/warranty text for the trust block.
+- A real backend or hosting (Netlify / Cloudflare Pages) for reliable automatic orders and coupon verification.
+- Convert images to WebP for faster loading.
+- Alternative red-orange theme was tried and reverted (user preferred the original blue-violet).
+
+## Changes 2026-11-30
+- Stock: every product shows "მარაგშია: 1 ცალი" and quantity is capped at stock (default 1; set `stock:N` or `stock:false` per product).
+- Wheel weights now: 5% = 50, 0% = 30, 10% = 20, 20% = 0, 30% = 0.
+- Images converted to WebP (img/*.webp, max 1600px); paths in index.html updated.
+- Added favicon (inline SVG + favicon-32.png), apple-touch-icon.png, meta description, Open Graph/Twitter tags with og.jpg (1200x630). On a real domain change og:image to an absolute URL.
+- WhatsApp link (Instagram/YouTube removed by owner) in footer, PDP footer and contact window — edit the `SOCIAL` array.
+- Coupon protection: codes are NCKL<pct>-XXXX-SSSS, signed for the % and the email; a coupon counts only if valid and its % has weight > 0. Each win is logged to the owner via FormSubmit. Owner check page: `#kupon`.
+- Added Kemove K98E (id k98e, 7 photos img/k98e-1..7.webp; photo 1 cut out). Specs from kemove.com product page + official infographics (size 390 × 140 mm, foam layers).
+- Added ATK Blazing Sky F1 V3 Ultimate+ (Frosted Edition), id f1v3, 2 photos. Weight shown as 38 g by owner's request (atk.store lists 41 ±3 g for Frosted). Ambiguous items (battery mAh, latency, MCU, switches, skates) omitted.
