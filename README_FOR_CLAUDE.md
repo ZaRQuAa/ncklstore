@@ -5,7 +5,7 @@ Paste this whole file into the new Claude, and attach the ZIP (index.html + img/
 ## What this is
 NCKLSTORE: a Georgian-language single-page online store for keyboards and mice.
 It is one self-contained `index.html` (HTML + CSS + JS, no backend) that loads product photos from `img/`.
-Currently 12 products (keyboards, mice, controllers):
+Currently 13 products (keyboards, mice, controllers, headsets):
 - Keyboards: Epomaker RT75 (₾179.99, was 289.99), Aula F75 (149.99 / 269.99), Epomaker Hack70 (159.99 / 229.99), Attack Shark R86HE Magnetic (179.99 / 319.99), Redragon EISA K768 PRO (149.99 / 219.99), Redragon TERRAFLARE K762 PRO (149.99 / 219.99), Kemove K98E (169.99 / 239.99)
 - Mice: Yunzii M2 (149.99 / 229.99), Yunzii M1 (89.99 / 129.99), ATK Blazing Sky Phantom (239.99 / 319.99), ATK Blazing Sky F1 V3 Ultimate+ Frosted (139.99 / 219.99)
 
@@ -54,3 +54,4 @@ Currently 12 products (keyboards, mice, controllers):
 - Phone layout (<=600px / <=900px header): one-row header with icon-only favorites/cart, compact hero buttons, 1-column trust block, horizontal thumbnail strip, stacked specs, sticky bottom buy bar on product pages (.pbar, moved to <body>), 16px inputs (no iOS zoom), toasts at top, smaller wheel button (hidden on product pages).
 - Hosting: GitHub ZaRQuAa/ncklstore -> Railway project ncklstore (service web, Caddy Dockerfile), https://web-production-4f4eb5eb.up.railway.app — pushes to main auto-deploy.
 - SEO / link previews: html lang="ka", descriptive title + description, canonical, og:locale, Twitter tags, OnlineStore + ItemList JSON-LD in index.html. Per-product share pages p/<id>/index.html (own title, description, og:type product, Product JSON-LD with GEL price) that redirect to /#p-<id>; share images share/<id>.jpg (1200x630). robots.txt + sitemap.xml. Product page has a "გაზიარება" button that shares /p/<id>/. Regenerate p/, share/, sitemap after product changes (generator script was tools/seo.py in the build workspace).
+- Added Headsets section (cat 'hs', #headsets, nav link) and Royal Kludge HG101 (id hg101, 129.99 / 214.99, 12 photos). Specs from rkgaming.shop + official parameter image. Hamburger menu now from 1120px down (nav has 5 links).
