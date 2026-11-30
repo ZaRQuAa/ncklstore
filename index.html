@@ -466,8 +466,7 @@ form input[aria-invalid="true"]{border-color:var(--err)}
       <span class="links" id="links">
         <a href="#keyboards" data-sec="keyboards">კლავიატურები</a>
         <a href="#mice" data-sec="mice">მაუსები</a>
-        <a href="#controllers" data-sec="controllers">კონტროლერები</a>
-        <a href="#headsets" data-sec="headsets">ყურსასმენები</a>
+        <a href="#controllers" data-sec="controllers">კონტროლერები & სხვა</a>
         <button type="button" id="openContact">დაგვიკავშირდით</button>
       </span>
       <button type="button" id="favBtn" aria-pressed="false">♡ რჩეულები <span id="favN"></span></button>
@@ -499,12 +498,8 @@ form input[aria-invalid="true"]{border-color:var(--err)}
     <div class="grid" id="msGrid"></div>
   </section>
   <section class="cat" id="controllers">
-    <div class="cat-head"><h2>კონტროლერები</h2><span id="gpCount"></span></div>
+    <div class="cat-head"><h2>კონტროლერები &amp; სხვა მოწყობილობები</h2><span id="gpCount"></span></div>
     <div class="grid" id="gpGrid"></div>
-  </section>
-  <section class="cat" id="headsets">
-    <div class="cat-head"><h2>ყურსასმენები</h2><span id="hsCount"></span></div>
-    <div class="grid" id="hsGrid"></div>
   </section>
 
   <section class="trust" aria-label="რატომ NCKLSTORE">
@@ -736,21 +731,19 @@ function heroTick(){
 }
 if(!reduce)setInterval(heroTick,2000);
 function render(){
-  var kb=PRODUCTS.filter(function(p){return p.cat==='kb'&&match(p)}),ms=PRODUCTS.filter(function(p){return p.cat==='ms'&&match(p)}),gp=PRODUCTS.filter(function(p){return p.cat==='gp'&&match(p)}),hs=PRODUCTS.filter(function(p){return p.cat==='hs'&&match(p)});
+  var kb=PRODUCTS.filter(function(p){return p.cat==='kb'&&match(p)}),ms=PRODUCTS.filter(function(p){return p.cat==='ms'&&match(p)}),gp=PRODUCTS.filter(function(p){return (p.cat==='gp'||p.cat==='hs'||p.cat==='other')&&match(p)});
   document.getElementById('kbGrid').innerHTML=kb.length?kb.map(card).join(''):'<div class="nores">ვერაფერი მოიძებნა</div>';
   document.getElementById('msGrid').innerHTML=ms.length?ms.map(card).join(''):'<div class="nores">ვერაფერი მოიძებნა</div>';
   document.getElementById('kbCount').textContent=kb.length+' მოდელი';
   document.getElementById('msCount').textContent=ms.length+' მოდელი';
   document.getElementById('gpGrid').innerHTML=gp.length?gp.map(card).join(''):'<div class="nores">ვერაფერი მოიძებნა</div>';
   document.getElementById('gpCount').textContent=gp.length+' მოდელი';
-  document.getElementById('hsGrid').innerHTML=hs.length?hs.map(card).join(''):'<div class="nores">ვერაფერი მოიძებნა</div>';
-  document.getElementById('hsCount').textContent=hs.length+' მოდელი';
   document.getElementById('heroArt').innerHTML='<div class="glow"></div><div class="plx" data-d="7">'+heroSlides()+'</div><button type="button" class="cap" id="heroCap" data-open="'+HERO[heroIdx].id+'">'+heroCap(HERO[heroIdx])+'</button><span class="key k1" data-d="18"></span><span class="key k2" data-d="-14"></span><span class="key k3" data-d="11"></span>';
   renderChips();
   var ha=document.getElementById('heroArt');
   ha.onmouseenter=function(){heroHold=true;};ha.onmouseleave=function(){heroHold=false;};
   ha.onclick=function(e){if(e.target.closest('.cap'))return;try{location.hash='p-'+HERO[heroIdx].id;}catch(x){showPDP(HERO[heroIdx].id);}};
-  var total=kb.length+ms.length+gp.length+hs.length;
+  var total=kb.length+ms.length+gp.length;
   var rc=document.getElementById('resCount');if(rc)rc.textContent=anyFilter()?(total+' შედეგი'):(total+' პროდუქტი');
   var ca=document.getElementById('clearAll');if(ca)ca.hidden=!anyFilter();
   document.getElementById('favBtn').setAttribute('aria-pressed',onlyFav);
@@ -796,7 +789,7 @@ function showPDP(id){
   var th=names.map(function(v,i){return '<button type="button" data-pv="'+i+'" aria-label="'+esc(v)+'" aria-current="'+(i===0)+'">'+art(p,i)+'</button>';}).join('');
   var facts=factsOf(p).map(function(f){return '<div class="fact"><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></div>';}).join('');
   var specs=p.specs.map(function(sp){return '<div><dt>'+esc(sp[0])+'</dt><dd>'+esc(sp[1])+'</dd></div>';}).join('');
-  var catName={kb:'კლავიატურები',ms:'მაუსები',gp:'კონტროლერები',hs:'ყურსასმენები'}[p.cat],catId={kb:'keyboards',ms:'mice',gp:'controllers',hs:'headsets'}[p.cat];
+  var catName=({kb:'კლავიატურები',ms:'მაუსები'}[p.cat]||'კონტროლერები & სხვა მოწყობილობები'),catId=({kb:'keyboards',ms:'mice'}[p.cat]||'controllers');
   var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat===p.cat;}).slice(0,4);
   if(rel.length<4)rel=rel.concat(PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat!==p.cat;}).slice(0,4-rel.length));
   var inStock=p.stock!==false;
@@ -1082,7 +1075,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 function spy(){
   if(pdpId!==null)return;
   var cur='',line=window.innerHeight*0.4;
-  ['keyboards','mice','controllers','headsets'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=id;});
+  ['keyboards','mice','controllers'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=id;});
   document.querySelectorAll('nav a[data-sec]').forEach(function(a){a.setAttribute('aria-current',a.dataset.sec===cur?'true':'false');});
 }
 window.addEventListener('scroll',spy,{passive:true});window.addEventListener('hashchange',function(){setTimeout(spy,60);});spy();
