@@ -689,6 +689,51 @@ nav a,nav button{font-family:var(--body);letter-spacing:.01em}
 @keyframes phxPulse{50%{opacity:.6;transform:scaleX(.9)}}
 @media(max-width:900px){.phx-spin{inset:14% 6% 12%}}
 @media(prefers-reduced-motion:reduce){.phx-floor{animation:none}}
+
+/* ---------- phone polish ---------- */
+.phx-panel .mph{display:none}
+@media(max-width:900px){
+  .phx-stage{display:none}
+  .phx-panel{min-height:0;padding:26px max(16px,4vw) 30px}
+  .phx-panel .mph{display:grid;place-items:center;margin:16px 0 4px;aspect-ratio:16/10;border-radius:10px;cursor:pointer;
+    background:radial-gradient(ellipse at 50% 60%,rgba(77,124,254,.30),transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(139,92,246,.2),transparent 60%),#080a1c;
+    border:1px solid rgba(157,180,255,.18);overflow:hidden;position:relative}
+  .phx-panel .mph::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px)}
+  .phx-panel .mph img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.6)) drop-shadow(0 0 24px rgba(77,124,254,.35));transition:transform .2s linear}
+  .phx-panel .pg{grid-template-columns:minmax(0,1fr)}
+  .phx-panel .num{display:none}
+  .phx-panel .h2l{display:none}
+  .phx-panel .brand{margin-top:6px}
+  .phx-panel .word{font-size:clamp(46px,16vw,96px)}
+  .phx-panel .tag{margin-top:10px}
+  .phx-panel .pr{margin-top:12px}
+  .phx-panel dl{margin-top:14px;padding-top:12px}
+  .phx-panel .bt{margin-top:18px}
+  .phx-panel .bt .btn{flex:1 1 0;justify-content:center;text-align:center;min-height:48px}
+  .phx-statement{min-height:0;padding:96px max(18px,5vw)}
+  .phx-statement p{font-size:clamp(30px,8.6vw,48px);line-height:1.08;max-width:none}
+  .phx-hero{min-height:0}
+  .phx-hero-in{min-height:0;padding-bottom:96px}
+  .phx-crt .boot{font-size:clamp(8px,2.5vw,12px);left:5%;top:4.5%}
+  .phx-crt #heroArt .cap{font-size:11px;bottom:4%}
+  .phx-foot{height:76px}
+  .phx-marq{margin-top:28px;height:44px}
+  .phx-car{margin-top:56px}
+  .phx-car .vp{padding:16px 0 26px}
+  .fab{font-size:12px!important;padding:9px 13px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:560px){
+  .phx-hero .sub{margin:16px 0 20px}
+  .phx-hero .cta .btn{flex:1 1 0;justify-content:center;text-align:center;padding-inline:8px}
+  .phx-panel dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .phx-panel dd{font-size:12px}
+}
+
+/* keyboards are shown in the showcase; the plain grid only appears while searching/filtering */
+body:not(.filtering) #keyboards{display:none}
+body.filtering .phx-show,body.filtering .phx-statement{display:none}
+body.filtering .phx-hero,body.filtering .phx-marq,body.filtering .phx-car{display:none}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 </style>
 
 <header>
@@ -706,7 +751,7 @@ nav a,nav button{font-family:var(--body);letter-spacing:.01em}
     <button type="button" class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="links" aria-label="მენიუ">☰</button>
     <nav aria-label="მთავარი მენიუ">
       <span class="links" id="links">
-        <a href="#keyboards" data-sec="keyboards">კლავიატურები</a>
+        <a href="#phxShow" data-sec="phxShow">კლავიატურები</a>
         <a href="#mice" data-sec="mice">მაუსები</a>
         <a href="#controllers" data-sec="controllers">კონტროლერები & სხვა</a>
         <button type="button" id="openContact">დაგვიკავშირდით</button>
@@ -744,7 +789,7 @@ nav a,nav button{font-family:var(--body);letter-spacing:.01em}
   </section>
 
   <section class="phx-statement" id="phxStatement" aria-label="NCKLSTORE">
-    <p data-scr=".012"><b>NCKLSTORE</b> <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg> კლავიატურები, მაუსები <svg class="pix" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#a8bcff" d="M0 0h8v1H0zM0 7h8v1H0zM0 1h1v6H0zM7 1h1v6H7zM2 2h1v1H2zM5 2h1v1H5zM2 5h4v1H2z"/></svg> და სხვა <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg> ხარისხი ზედმეტი ხარჯის გარეშე.</p>
+    <p data-scr=".012"><b>NCKLSTORE</b> <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg> მაღაზია, სადაც <svg class="pix" viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="#a8bcff" d="M0 0h8v1H0zM0 7h8v1H0zM0 1h1v6H0zM7 1h1v6H7zM2 2h1v1H2zM5 2h1v1H5zM2 5h4v1H2z"/></svg> ხარისხი ფასით არ იზომება.</p>
   </section>
 
   <section class="phx-show" id="phxShow" aria-label="ჩვენი კლავიატურები">
@@ -1023,6 +1068,7 @@ function render(){
   var ha=document.getElementById('heroArt');
   ha.onmouseenter=function(){heroHold=true;};ha.onmouseleave=function(){heroHold=false;};
   ha.onclick=function(e){if(e.target.closest('.cap'))return;try{location.hash='p-'+HERO[heroIdx].id;}catch(x){showPDP(HERO[heroIdx].id);}};
+  document.body.classList.toggle('filtering',anyFilter());
   var total=kb.length+ms.length+gp.length;
   var rc=document.getElementById('resCount');if(rc)rc.textContent=anyFilter()?(total+' შედეგი'):(total+' პროდუქტი');
   var ca=document.getElementById('clearAll');if(ca)ca.hidden=!anyFilter();
@@ -1069,7 +1115,7 @@ function showPDP(id){
   var th=names.map(function(v,i){return '<button type="button" data-pv="'+i+'" aria-label="'+esc(v)+'" aria-current="'+(i===0)+'">'+art(p,i)+'</button>';}).join('');
   var facts=factsOf(p).map(function(f){return '<div class="fact"><small>'+esc(f[0])+'</small><b>'+esc(f[1])+'</b></div>';}).join('');
   var specs=p.specs.map(function(sp){return '<div><dt>'+esc(sp[0])+'</dt><dd>'+esc(sp[1])+'</dd></div>';}).join('');
-  var catName=({kb:'კლავიატურები',ms:'მაუსები'}[p.cat]||'კონტროლერები & სხვა მოწყობილობები'),catId=({kb:'keyboards',ms:'mice'}[p.cat]||'controllers');
+  var catName=({kb:'კლავიატურები',ms:'მაუსები'}[p.cat]||'კონტროლერები & სხვა მოწყობილობები'),catId=({kb:'phxShow',ms:'mice'}[p.cat]||'controllers');
   var rel=PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat===p.cat;}).slice(0,4);
   if(rel.length<4)rel=rel.concat(PRODUCTS.filter(function(x){return x.id!==p.id&&x.cat!==p.cat;}).slice(0,4-rel.length));
   var inStock=p.stock!==false;
@@ -1356,7 +1402,7 @@ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 function spy(){
   if(pdpId!==null)return;
   var cur='',line=window.innerHeight*0.4;
-  ['keyboards','mice','controllers'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=id;});
+  ['phxShow','mice','controllers'].forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=line)cur=id;});
   document.querySelectorAll('nav a[data-sec]').forEach(function(a){a.setAttribute('aria-current',a.dataset.sec===cur?'true':'false');});
 }
 window.addEventListener('scroll',spy,{passive:true});window.addEventListener('hashchange',function(){setTimeout(spy,60);});spy();
@@ -1682,6 +1728,7 @@ if(panelsEl&&KB.length){
       +'<button type="button" class="sc'+(i===KB.length-1?' hide':'')+'" data-next="'+(i+1)+'">ქვემოთ '+DOWN+'</button>'
       +'<div class="h2l"></div>'
       +'<div class="pg"><span class="num">'+String(i+1).padStart(2,'0')+'</span><div style="min-width:0;display:flex;flex-direction:column">'
+      +'<div class="mph" data-open="'+p.id+'"><img src="'+(p.photos&&p.photos[0]||p.photo)+'" alt="'+esc(p.name)+'" loading="lazy"></div>'
       +'<div class="brand">'+esc(p.brand)+'</div>'
       +'<h3 class="word" data-scr=".08">'+esc(word(p))+'</h3>'
       +'<p class="tag" data-scr=".008">'+esc(p.name)+' — '+esc(p.tag||'')+'</p>'
@@ -1720,6 +1767,12 @@ if(panelsEl&&KB.length){
     setKB(Math.max(0,Math.min(KB.length-1,i)));
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  var mphs=[].slice.call(panelsEl.querySelectorAll('.mph img'));
+  if(!RM)addEventListener('scroll',function(){
+    if(innerWidth>900) return;
+    mphs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+      var k=((r.top+r.height/2)/innerHeight-.5);im.style.transform='perspective(900px) rotateY('+(k*-34)+'deg) rotateX('+(8-Math.abs(k)*6)+'deg) translateY('+(k*-14)+'px)';});
+  },{passive:true});
   /* real photos: build the turntable and spin it with scroll + mouse */
   if(spin){
     spin.innerHTML=KB.map(function(p,k){return '<div class="it'+(k===0?' on':'')+'" data-open="'+p.id+'"><div class="rot"><img src="'+(p.photos&&p.photos[0]||p.photo)+'" alt="'+esc(p.name)+'" draggable="false"><span class="shine"></span></div></div>';}).join('');
