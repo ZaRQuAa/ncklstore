@@ -677,6 +677,18 @@ nav a,nav button{font-family:var(--body);letter-spacing:.01em}
 @media(prefers-reduced-motion:reduce){
   body::after,.phx-crt .screen::before,.phx-statement::before,.phx-statement::after,.phx-stage::before,.phx-crt .flick{animation:none}
 }
+
+/* real-photo turntable (replaces the 3D model) */
+.phx-spin{position:absolute;inset:8% 6% 14%;z-index:2;perspective:1300px;display:grid}
+.phx-spin .it{grid-area:1/1;display:grid;place-items:center;opacity:0;transform:translateY(40px) scale(.92);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none;cursor:pointer}
+.phx-spin .it.on{opacity:1;transform:none;pointer-events:auto}
+.phx-spin .rot{width:100%;height:100%;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform}
+.phx-spin img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(77,124,254,.35));user-select:none;-webkit-user-drag:none}
+.phx-spin .shine{display:none;position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(190,205,255,.18) 48%,transparent 58%);mix-blend-mode:screen;background-size:250% 100%;background-position:var(--sh,100%) 0}
+.phx-floor{position:absolute;left:18%;right:18%;bottom:10%;height:40px;z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(77,124,254,.55),rgba(139,92,246,.18) 60%,transparent);filter:blur(10px);animation:phxPulse 3.2s ease-in-out infinite}
+@keyframes phxPulse{50%{opacity:.6;transform:scaleX(.9)}}
+@media(max-width:900px){.phx-spin{inset:14% 6% 12%}}
+@media(prefers-reduced-motion:reduce){.phx-floor{animation:none}}
 </style>
 
 <header>
@@ -737,9 +749,9 @@ nav a,nav button{font-family:var(--body);letter-spacing:.01em}
 
   <section class="phx-show" id="phxShow" aria-label="ჩვენი კლავიატურები">
     <div class="phx-stage" id="phxStage">
-      <canvas id="phxCanvas" aria-hidden="true"></canvas>
       <div class="lab" id="phxLab"></div>
-      <div class="phx-photo" id="phxPhoto" role="button" tabindex="0" data-open=""><img src="" alt=""><span>რეალური ფოტო →</span></div>
+      <div class="phx-spin" id="phxSpin"></div>
+      <div class="phx-floor" aria-hidden="true"></div>
     </div>
     <div class="phx-panels" id="phxPanels"></div>
   </section>
@@ -1658,7 +1670,7 @@ if(hero){
 
 /* ---------- 3D keyboard showcase ---------- */
 var KB=N.PRODUCTS.filter(function(p){return p.cat==='kb';});
-var panelsEl=document.getElementById('phxPanels'),photo=document.getElementById('phxPhoto'),lab=document.getElementById('phxLab');
+var panelsEl=document.getElementById('phxPanels'),spin=document.getElementById('phxSpin'),lab=document.getElementById('phxLab');
 function word(p){var t=p.name.split(/\s+/).filter(function(x){return /\d/.test(x);})[0];return t||p.name.split(/\s+/).pop();}
 if(panelsEl&&KB.length){
   panelsEl.innerHTML=KB.map(function(p,i){
@@ -1688,7 +1700,7 @@ if(panelsEl&&KB.length){
   var cur=-1;
   function setKB(i){
     if(i===cur) return; cur=i; var p=KB[i];
-    if(photo){photo.querySelector('img').src=p.photo;photo.querySelector('img').alt=p.name;photo.dataset.open=p.id;}
+    if(spin)[].forEach.call(spin.children,function(el,k){el.classList.toggle('on',k===i);});
     if(lab) lab.innerHTML='<b>'+String(i+1).padStart(2,'0')+'</b> / '+String(KB.length).padStart(2,'0')+' · '+esc(p.name);
     window.__phxKB={i:i,art:p.art||{},n:KB.length};
     window.dispatchEvent(new CustomEvent('phx:kb',{detail:window.__phxKB}));
@@ -1708,10 +1720,23 @@ if(panelsEl&&KB.length){
     setKB(Math.max(0,Math.min(KB.length-1,i)));
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-  /* load the 3D module; fall back to the photo if it can't load */
-  var stage=document.getElementById('phxStage');
-  window.__phx3dFail=function(){if(stage)stage.classList.add('no3d');};
-  setTimeout(function(){if(!window.__phx3dOk&&stage)stage.classList.add('no3d');},9000);
+  /* real photos: build the turntable and spin it with scroll + mouse */
+  if(spin){
+    spin.innerHTML=KB.map(function(p,k){return '<div class="it'+(k===0?' on':'')+'" data-open="'+p.id+'"><div class="rot"><img src="'+(p.photos&&p.photos[0]||p.photo)+'" alt="'+esc(p.name)+'" draggable="false"><span class="shine"></span></div></div>';}).join('');
+    var mx2=0,my2=0,ry=0,rx=0,last2=performance.now();
+    addEventListener('pointermove',function(e){mx2=e.clientX/innerWidth-.5;my2=e.clientY/innerHeight-.5;},{passive:true});
+    if(!RM)(function spinLoop(t){
+      var dt=Math.min(50,t-last2);last2=t;var k=1-Math.pow(1-.08,dt/16.7);
+      var P=window.__phxP||0,f=P-Math.floor(P);            // progress inside the current keyboard
+      var tRy=(f-.5)*-46+mx2*16, tRx=12-Math.abs(f-.5)*10+my2*-8;
+      ry+=(tRy-ry)*k; rx+=(tRx-rx)*k;
+      var fl=Math.sin(t/900)*8, rz=Math.sin(t/1300)*1.2;
+      var on=spin.querySelector('.it.on .rot');
+      if(on){on.style.transform='translateY('+fl+'px) rotateX('+rx+'deg) rotateY('+ry+'deg) rotateZ('+rz+'deg)';
+        var sh=on.querySelector('.shine');if(sh)sh.style.setProperty('--sh',(100-(f*100))+'%');}
+      requestAnimationFrame(spinLoop);
+    })(last2);
+  }
 }
 
 /* ---------- marquee (flips with scroll direction) ---------- */
@@ -1789,158 +1814,6 @@ if(bub&&FINE&&!RM){
 
 watch(document);
 })();
-
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
-<script type="module">
-/* 3D keyboard for the NCKLSTORE showcase: rebuilt from each product's art data */
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-const canvas = document.getElementById('phxCanvas');
-const stage = document.getElementById('phxStage');
-if (canvas && stage) {
-  try { start(); window.__phx3dOk = true; stage.classList.remove('no3d'); } catch (e) { console.warn('3D off', e); window.__phx3dFail && window.__phx3dFail(); }
-}
-
-function start() {
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.5;
-
-  const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
-  const key = new THREE.DirectionalLight(0xe6ecff, 2.3); key.position.set(-4, 7, 6); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x4d7cfe, 2.6); rim.position.set(6, 3, -5); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0x8b5cf6, 0.9); fill.position.set(4, -1, 6); scene.add(fill);
-  scene.add(new THREE.AmbientLight(0x2a3060, 0.7));
-  const glow = new THREE.PointLight(0x6d8bff, 6, 14, 1.6); glow.position.set(0, -0.6, 2.5); scene.add(glow);
-
-  const pivot = new THREE.Group(); pivot.rotation.order = 'YXZ'; scene.add(pivot);
-  let kb = null, keys = [], under = null, current = null;
-  const capGeo = new RoundedBoxGeometry(1, 1, 1, 3, 0.16);
-  const mats = {};
-  function mat(hex, rough = 0.55, metal = 0.05) {
-    const k = hex + rough + metal;
-    if (!mats[k]) mats[k] = new THREE.MeshStandardMaterial({ color: new THREE.Color(hex), roughness: rough, metalness: metal });
-    return mats[k];
-  }
-
-  function build(art) {
-    if (kb) { pivot.remove(kb); kb.traverse(o => { if (o.geometry && o.geometry !== capGeo) o.geometry.dispose(); }); }
-    const cols = Math.max(12, Math.min(22, art.cols || 16)), rows = Math.max(4, Math.min(6, art.rows || 6));
-    const body = art.body || '#22252e', kc = art.keys || '#d9dce3', mods = art.mods || '#5b6070', acc = art.accent || '#4d7cfe';
-    kb = new THREE.Group(); keys = [];
-    const W = cols + 0.9, D = rows + 0.9;
-    const caseM = new THREE.Mesh(new RoundedBoxGeometry(W, 0.9, D, 4, 0.32), mat(body, 0.45, 0.35));
-    caseM.position.y = -0.2; kb.add(caseM);
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(W - 0.5, 0.05, D - 0.5), mat('#0d0f16', 0.8, 0.2));
-    plate.position.y = 0.26; kb.add(plate);
-    // underglow strip
-    under = new THREE.Mesh(new THREE.BoxGeometry(W - 0.4, 0.06, D - 0.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(acc), transparent: true, opacity: 0.55, toneMapped: false }));
-    under.position.y = -0.68; kb.add(under);
-    glow.color.set(acc);
-    const x0 = -cols / 2 + 0.5, z0 = -rows / 2 + 0.5;
-    for (let r = 0; r < rows; r++) {
-      let c = 0;
-      while (c < cols) {
-        let w = 1, color = kc;
-        const last = r === rows - 1, first = r === 0;
-        if (last && c === 3) { w = Math.max(5, Math.round(cols * 0.38)); }
-        if (first && c === 0) color = acc;
-        else if (!first && (c === 0 || c >= cols - (r === 1 ? 1 : 2))) color = mods;
-        else if (last) color = mods;
-        if (r === Math.min(3, rows - 2) && c === cols - 3) { w = 2; color = acc; }
-        if (c + w > cols) w = cols - c;
-        const m = new THREE.Mesh(capGeo, mat(color, 0.62, 0.02));
-        const sx = w - 0.16, sz = 0.84, sy = 0.5;
-        m.scale.set(sx, sy, sz);
-        m.position.set(x0 + c + (w - 1) / 2, 0.55, z0 + r);
-        m.userData = { base: 0.55, r, c, born: 0 };
-        kb.add(m); keys.push(m);
-        c += w;
-      }
-    }
-    const s = 8.6 / (cols + 1.2);
-    kb.scale.setScalar(s);
-    pivot.add(kb);
-    // keys rise in a wave
-    const now = performance.now();
-    keys.forEach(k => { k.userData.born = now + (k.userData.c + k.userData.r * 2) * (RM ? 0 : 22); k.scale.y = 0.001; });
-  }
-
-  function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / Math.max(1, h);
-    const dist = Math.max(15, Math.min(34, 25 / Math.max(0.3, camera.aspect)));
-    camera.position.set(0, dist * 0.55, dist);
-    camera.lookAt(0, -0.4, 0);
-    camera.updateProjectionMatrix();
-  }
-  new ResizeObserver(resize).observe(stage); resize();
-
-  const poses = [[-0.55, 0.18], [0.42, 0.12], [-0.2, 0.38], [0.6, 0.2], [-0.75, 0.14], [0.25, 0.32], [-0.4, 0.22]];
-  let tgt = { ry: -0.55, rx: 0.18 }, st = { ry: -1.4, rx: 0.1, y: -1.5 }, idx = 0, glitch = 0;
-  function onKB(d) {
-    if (!d) return;
-    if (current === d.i) return;
-    current = d.i; idx = d.i;
-    build(d.art || {});
-    const p = poses[d.i % poses.length]; tgt.ry = p[0]; tgt.rx = p[1]; glitch = 1;
-  }
-  addEventListener('phx:kb', e => onKB(e.detail));
-  onKB(window.__phxKB || { i: 0, art: {} });
-
-  let mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
-
-  let visible = true, looping = false;
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !looping) { looping = true; last = performance.now(); requestAnimationFrame(loop); } }).observe(stage);
-
-  let last = performance.now(), nextTap = 0;
-  function loop(t) {
-    if (!visible) { looping = false; return; }
-    const dt = Math.min(50, t - last); last = t;
-    const k = 1 - Math.pow(1 - 0.08, dt / 16.7);
-    const P = window.__phxP || 0;
-    st.ry += (tgt.ry + mx * 0.35 + P * 0.06 - st.ry) * k;
-    st.rx += (tgt.rx + my * 0.15 - st.rx) * k;
-    st.y += (0 - st.y) * k;
-    pivot.rotation.y = st.ry;
-    pivot.rotation.x = st.rx;
-    pivot.position.y = st.y + (RM ? 0 : 0.12 * Math.sin(t / 700));
-    pivot.rotation.z = RM ? 0 : 0.02 * Math.sin(t / 1100);
-    // rise + typing
-    if (!RM && t > nextTap && keys.length) {
-      for (let i = 0; i < 3; i++) { const kk = keys[(Math.random() * keys.length) | 0]; kk.userData.tap = t; }
-      nextTap = t + 90 + Math.random() * 160;
-    }
-    keys.forEach(kk => {
-      const u = kk.userData;
-      const g = Math.min(1, Math.max(0, (t - u.born) / 380));
-      const e = 1 - Math.pow(1 - g, 3);
-      kk.scale.y = 0.5 * Math.max(0.001, e);
-      let press = 0;
-      if (u.tap) { const a = (t - u.tap) / 160; if (a < 1) press = Math.sin(a * Math.PI) * 0.16; }
-      kk.position.y = u.base - (1 - e) * 0.6 - press;
-    });
-    glitch *= 0.9;
-    glow.intensity = 5 + Math.sin(t / 140) * 0.6 + glitch * 10;
-    if (under) under.material.opacity = 0.45 + 0.1 * Math.sin(t / 300) + glitch * 0.4;
-    renderer.render(scene, camera);
-    requestAnimationFrame(loop);
-  }
-  if (!looping) { looping = true; requestAnimationFrame(loop); }
-}
 
 </script>
 </body></html>
