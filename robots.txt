@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /README_FOR_CLAUDE.md
 
-Sitemap: https://web-production-4f4eb5eb.up.railway.app/sitemap.xml
+Sitemap: https://ncklstore-2-production.up.railway.app/sitemap.xml

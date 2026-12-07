@@ -2,6 +2,8 @@
 
 Paste this whole file into the new Claude, and attach the ZIP (index.html + img/ folder).
 
+> CURRENT DESIGN (read first): "NCKLSTORE 2", see the last section of this file. Where older design notes disagree, the last section wins. Keep `img/` AND `fx/` next to index.html.
+
 ## What this is
 NCKLSTORE: a Georgian-language single-page online store for keyboards and mice.
 It is one self-contained `index.html` (HTML + CSS + JS, no backend) that loads product photos from `img/`.
@@ -52,7 +54,7 @@ Currently 14 products (keyboards, mice, controllers & other devices):
 - Added ATK Blazing Sky F1 V3 Ultimate+ (Frosted Edition), id f1v3, 2 photos. Weight shown as 38 g by owner's request (atk.store lists 41 ±3 g for Frosted). Ambiguous items (battery mAh, latency, MCU, switches, skates) omitted.
 - Added Controllers section (cat 'gp', #controllers, nav link) and GameSir T7 Pro Sugar Whirl (id t7pro, 129.99 / 249.99, 7 photos incl. video frame). Specs from gamesir.com. Hamburger menu breakpoint moved to 900px so the longer nav fits.
 - Phone layout (<=600px / <=900px header): one-row header with icon-only favorites/cart, compact hero buttons, 1-column trust block, horizontal thumbnail strip, stacked specs, sticky bottom buy bar on product pages (.pbar, moved to <body>), 16px inputs (no iOS zoom), toasts at top, smaller wheel button (hidden on product pages).
-- Hosting: GitHub ZaRQuAa/ncklstore -> Railway project ncklstore (service web, Caddy Dockerfile), https://web-production-4f4eb5eb.up.railway.app — pushes to main auto-deploy.
+- Hosting (GitHub ZaRQuAa/ncklstore, Railway project ncklstore, Caddy Dockerfile): branch main -> service web, https://web-production-4f4eb5eb.up.railway.app (old design); branch v2 -> service ncklstore-2, https://ncklstore-2-production.up.railway.app (this design). Pushes auto-deploy.
 - SEO / link previews: html lang="ka", descriptive title + description, canonical, og:locale, Twitter tags, OnlineStore + ItemList JSON-LD in index.html. Per-product share pages p/<id>/index.html (own title, description, og:type product, Product JSON-LD with GEL price) that redirect to /#p-<id>; share images share/<id>.jpg (1200x630). robots.txt + sitemap.xml. Product page has a "გაზიარება" button that shares /p/<id>/. Regenerate p/, share/, sitemap after product changes (generator script was tools/seo.py in the build workspace).
 - Added Headsets section (cat 'hs', #headsets, nav link) and Royal Kludge HG101 (id hg101, 129.99 / 214.99, 12 photos). Specs from rkgaming.shop + official parameter image. Hamburger menu now from 1120px down (nav has 5 links).
 - Brand filter chips and the product-count line were removed at the owner's request (search and favorites still filter).
@@ -64,3 +66,10 @@ Currently 14 products (keyboards, mice, controllers & other devices):
 - Showcase now spins the real product photos (CSS 3D tilt driven by scroll + mouse); three.js model removed.
 - Statement slogan: 'NCKLSTORE → მაღაზია, სადაც ხარისხი ფასით არ იზომება.' Phone: showcase becomes one card per keyboard with its own photo (tilts on scroll), compact wheel button, smaller statement. Keyboard grid (#keyboards) is hidden unless searching/filtering (body.filtering); nav 'კლავიატურები' goes to #phxShow.
 - Animations: headline = big 'ხარისხი' + one small line; auto-typing NCKLSTORE keycaps (tap to press + screen glitch); floating keycaps around the CRT; CRT tilts with pointer (desktop) / scroll (phone) and glitches every 2 s; product cards reveal with a scanline wipe and tilt in 3D under the pointer; heading underline sweep; button ripple.
+
+## NCKLSTORE 2 redesign, 2026-12-07 (replaces the PHOSPHOR look)
+- Full-screen product slider: one slide per product, giant model word behind the product, floating 3D pieces from `fx/<id>-a|b|c.webp`, measured panel wipe, autoplay 3.6 s, swipe / arrows / tabs.
+- Night palette (#0c0d12, blue #4D7CFE / #3f68ee, violet) mixed with a colour per product. Dark rules are the last CSS block ("mix: the first site's night palette").
+- Per-product look (colour, word, hero photo) is the `LOOK` map; `CUT` lists transparent photos. A new product needs a PRODUCTS entry, a LOOK entry and three fx images.
+- Product page has a WhatsApp buy button with a ready message (`waText`), coupon included when valid.
+- Wheel opens 8 s after the first visit. Keyboards grid is always visible; CRT, loader, showcase and carousel were removed.
