@@ -734,6 +734,70 @@ body:not(.filtering) #keyboards{display:none}
 body.filtering .phx-show,body.filtering .phx-statement{display:none}
 body.filtering .phx-hero,body.filtering .phx-marq,body.filtering .phx-car{display:none}
 #q::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+
+/* ---------- headline: big word + one tidy line ---------- */
+.phx-hero h1 .big{font-size:1em}
+.phx-hero h1 .sm{font-size:.5em;letter-spacing:-.04em;line-height:1.05;margin-top:.12em;white-space:nowrap}
+@media(max-width:900px){.phx-hero h1{font-size:clamp(52px,18vw,120px)}.phx-hero h1 .sm{font-size:.37em}}
+
+/* ---------- auto-typing keycaps ---------- */
+.phx-keys{display:flex;gap:clamp(5px,.6vw,9px);margin:4px 0 24px;perspective:600px;flex-wrap:nowrap}
+.phx-keys .k{--h:#4D7CFE;flex:0 0 auto;width:clamp(30px,3.2vw,48px);aspect-ratio:1;border-radius:7px;display:grid;place-items:center;cursor:pointer;user-select:none;
+  font:700 clamp(12px,1.25vw,18px) var(--mono);color:#e6ebff;position:relative;transform-style:preserve-3d;
+  background:linear-gradient(180deg,#252938,#171a24);border:1px solid rgba(157,180,255,.22);
+  box-shadow:0 5px 0 #0a0c14,0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .09s ease,box-shadow .09s ease,background .3s,color .3s}
+.phx-keys .k.gap{margin-left:clamp(6px,1vw,14px)}
+.phx-keys .k.dn{transform:translateY(4px);box-shadow:0 1px 0 #0a0c14,0 2px 6px rgba(0,0,0,.6),0 0 22px var(--h);
+  background:linear-gradient(180deg,#2d3a7a,#1d2350);color:#fff;text-shadow:0 0 10px var(--h)}
+.phx-keys .k.lit{color:#fff;text-shadow:0 0 8px var(--h);border-color:rgba(157,180,255,.55)}
+.phx-keys .k::after{content:"";position:absolute;inset:-6px;border-radius:10px;pointer-events:none;opacity:0;background:radial-gradient(closest-side,var(--h),transparent);filter:blur(8px);transition:opacity .25s}
+.phx-keys .k.dn::after{opacity:.55}
+@media(max-width:560px){.phx-keys{gap:4px}.phx-keys .k{width:calc((100vw - 32px - 9*4px - 8px)/9.2)}}
+
+/* ---------- floating keycaps around the CRT ---------- */
+.phx-float{position:absolute;inset:-12% -8%;pointer-events:none;z-index:4}
+.phx-float i{position:absolute;width:var(--s,44px);aspect-ratio:1;border-radius:22%;display:grid;place-items:center;
+  font:700 calc(var(--s,44px)*.36) var(--mono);font-style:normal;color:#dfe6ff;
+  background:linear-gradient(160deg,#2a2f42,#141722);border:1px solid rgba(157,180,255,.25);
+  box-shadow:0 calc(var(--s,44px)*.12) 0 #0a0c14,0 18px 30px rgba(0,0,0,.55),0 0 26px rgba(77,124,254,.25);
+  animation:phxFloat var(--d,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes phxFloat{0%,100%{transform:translate3d(0,0,0) rotate(var(--r,-10deg))}50%{transform:translate3d(var(--x,10px),var(--y,-18px),0) rotate(calc(var(--r,-10deg)*-1))}}
+
+/* ---------- CRT: tilt + periodic glitch ---------- */
+.phx-crt .bezel{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.phx-crt .screen.glx #heroArt{animation:phxGlx .45s steps(2) 1}
+.phx-crt .screen.glx::before{background:repeating-linear-gradient(0deg,rgba(122,160,255,.25) 0 1px,transparent 1px 3px)}
+@keyframes phxGlx{0%{transform:translateX(0);filter:none}20%{transform:translateX(-6px) skewX(-6deg);filter:hue-rotate(40deg) saturate(2)}40%{transform:translateX(5px);clip-path:inset(20% 0 40% 0)}60%{transform:translateX(-3px);clip-path:inset(60% 0 10% 0)}80%{transform:translateX(2px) skewX(4deg);clip-path:none}100%{transform:none;filter:none}}
+
+/* ---------- card reveal: scanline wipe + 3D tilt ---------- */
+.card.phx-rv{opacity:0;transform:translateY(26px) rotateX(10deg);clip-path:inset(0 0 100% 0 round 10px)}
+.card.phx-rv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 10px);transition:opacity .5s ease,transform .8s cubic-bezier(.2,.8,.2,1),clip-path .8s cubic-bezier(.65,0,.35,1);transition-delay:var(--rd2,0ms)}
+.card.phx-rv.in::before{content:"";position:absolute;left:0;right:0;height:2px;top:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,transparent,#9db4ff,#c4b5fd,transparent);box-shadow:0 0 16px #4D7CFE;animation:phxScan .8s cubic-bezier(.65,0,.35,1) forwards;animation-delay:var(--rd2,0ms)}
+@keyframes phxScan{from{top:0;opacity:1}to{top:100%;opacity:0}}
+.grid{perspective:1200px}
+.card{transform-style:preserve-3d}
+.card.tilt{transition:transform .12s linear}
+
+/* ---------- section heading underline sweep ---------- */
+.cat-head{position:relative}
+.cat-head::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--grad);transition:width 1.2s cubic-bezier(.65,0,.35,1)}
+.cat-head.seen::after{width:100%}
+
+/* ---------- tap ripple on buttons ---------- */
+.btn{position:relative;overflow:hidden}
+.btn .rip{position:absolute;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.35);transform:scale(0);animation:phxRip .6s ease-out forwards}
+@keyframes phxRip{to{transform:scale(4);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){.phx-float i{animation:none}.card.phx-rv{opacity:1;transform:none;clip-path:none}}
+
+@media(max-width:560px){
+  .phx-hero .cta{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:8px}
+  .phx-hero .cta .btn{font-size:13px;padding:12px 4px;white-space:nowrap;min-width:0}
+  .phx-float{inset:-6% -3%}
+  .phx-float i:nth-child(5),.phx-float i:nth-child(6){display:none}
+  .phx-float i{--s:34px!important}
+}
 </style>
 
 <header>
@@ -768,8 +832,9 @@ body.filtering .phx-hero,body.filtering .phx-marq,body.filtering .phx-car{displa
     <div class="phx-hero-in">
       <div class="phx-copy">
         <div class="eyebrow" data-scr=".02">/ NCKLSTORE · v1.0</div>
-        <h1><span class="ln" data-scr=".06"><em>ხარისხი</em></span><span class="ln" data-scr=".05">ზედმეტი ხარჯის</span><span class="ln" data-scr=".06">გარეშე</span></h1>
+        <h1><span class="ln big" data-scr=".06"><em>ხარისხი</em></span><span class="ln sm" data-scr=".035">ზედმეტი ხარჯის გარეშე</span></h1>
         <p class="sub" data-scr=".012">ყოველი მოდელი შერჩეულია ხარისხისთვის, ფასი კი შენთვის.</p>
+        <div class="phx-keys" id="phxKeys" aria-hidden="true"></div>
         <div class="cta"><a class="btn" href="#phxShow">კლავიატურები</a><a class="btn ghost" href="#mice">მაუსები</a><a class="btn ghost" href="#controllers">სხვა</a></div>
         <p class="fine">გადახდა საიტზე არ ხდება. მოგვწერეთ <a href="mailto:zarquanikolozi@gmail.com" style="color:inherit;text-underline-offset:3px">მეილზე</a> ან <a href="https://wa.me/995568703660" target="_blank" rel="noopener noreferrer" style="color:inherit;text-underline-offset:3px">ვაცაპზე</a>!</p>
       </div>
@@ -1552,7 +1617,7 @@ applyCoupon(spinState);updFab();
 /* scroll reveal (initial load only, content stays visible if anything fails) */
 (function(){
   if(reduce||!('IntersectionObserver' in window))return;
-  var els=[].slice.call(document.querySelectorAll('.cat-head,.card,.filters,footer'));
+  var els=[].slice.call(document.querySelectorAll('.filters,footer'));
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
     if(!en.isIntersecting)return;var el=en.target;io.unobserve(el);el.classList.add('in');
     setTimeout(function(){el.classList.remove('rv','in');el.style.removeProperty('--rd');},1100);
@@ -1864,6 +1929,86 @@ if(bub&&FINE&&!RM){
   },{passive:true});
   (function f(){bx+=(mx-bx)*.15;by+=(my-by)*.15;bub.style.left=(bx+18)+'px';bub.style.top=(by+18)+'px';requestAnimationFrame(f);})();
 }
+
+
+/* ---------- auto-typing keycaps: NCKL STORE ---------- */
+var keysEl=document.getElementById('phxKeys');
+if(keysEl){
+  var word1='NCKLSTORE'.split(''),hues=['#4D7CFE','#5f74ff','#6d6cfb','#7a64f8','#8b5cf6','#7a64f8','#6d6cfb','#5f74ff','#4D7CFE'];
+  keysEl.innerHTML=word1.map(function(ch,i){return '<span class="k'+(i===4?' gap':'')+'" style="--h:'+hues[i]+'" data-k="'+i+'">'+ch+'</span>';}).join('');
+  var ks=[].slice.call(keysEl.children);
+  function press(k,hold){k.classList.add('dn','lit');setTimeout(function(){k.classList.remove('dn');},hold||110);}
+  ks.forEach(function(k){k.addEventListener('pointerdown',function(){press(k,160);glitchScreen();});});
+  if(!RM){
+    var seq=0;
+    (function typeLoop(){
+      if(seq<ks.length){press(ks[seq]);seq++;setTimeout(typeLoop,140+Math.random()*120);}
+      else{setTimeout(function(){ks.forEach(function(k){k.classList.remove('lit');});
+        // a little "wave" across all keys
+        ks.forEach(function(k,i){setTimeout(function(){press(k,90);},i*45);});
+        setTimeout(function(){ks.forEach(function(k){k.classList.remove('lit');});seq=0;typeLoop();},2600);},1400);}
+    })();
+  }
+}
+
+/* ---------- floating keycaps around the CRT ---------- */
+var crtEl=document.getElementById('phxCrt');
+if(crtEl&&!RM){
+  var fl=document.createElement('div');fl.className='phx-float';fl.setAttribute('aria-hidden','true');
+  var caps=[['Esc',12,8,46,-12,7],['⌘',86,4,40,14,8],['Fn',4,58,44,-8,6.5],['₾',92,52,50,10,7.5],['F',18,96,36,16,9],['↵',80,94,42,-14,6]];
+  fl.innerHTML=caps.map(function(c,i){return '<i style="left:'+c[1]+'%;top:'+c[2]+'%;--s:'+c[3]+'px;--r:'+c[4]+'deg;--d:'+c[5]+'s;--dl:-'+(i*1.3)+'s;--x:'+(i%2?12:-12)+'px;--y:'+(i%2?-16:-22)+'px">'+c[0]+'</i>';}).join('');
+  crtEl.appendChild(fl);
+  /* CRT tilts toward the pointer / with scroll on phones */
+  var bez=crtEl.querySelector('.bezel');
+  addEventListener('pointermove',function(e){if(!FINE)return;var r=crtEl.getBoundingClientRect();
+    var x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    bez.style.transform='perspective(1100px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)';},{passive:true});
+  addEventListener('scroll',function(){if(FINE)return;var r=crtEl.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var k=(r.top+r.height/2)/innerHeight-.5;bez.style.transform='perspective(1000px) rotateX('+(k*16)+'deg)';},{passive:true});
+}
+function glitchScreen(){var s=document.querySelector('.phx-crt .screen');if(!s||RM)return;s.classList.remove('glx');void s.offsetWidth;s.classList.add('glx');setTimeout(function(){s.classList.remove('glx');},500);}
+if(!RM) setInterval(function(){if(document.hidden)return;var r=crtEl&&crtEl.getBoundingClientRect();if(r&&r.bottom>0&&r.top<innerHeight)glitchScreen();},2000);
+
+/* ---------- cards: scanline reveal + 3D tilt ---------- */
+var rvList=[];
+function rvCheck(){
+  if(!rvList.length) return;
+  var vh=innerHeight;
+  rvList=rvList.filter(function(el){
+    if(!el.isConnected) return false;
+    var r=el.getBoundingClientRect();
+    if(r.top<vh*.92&&r.bottom>0){el.classList.add('in');setTimeout(function(){el.classList.remove('phx-rv','in');el.style.removeProperty('--rd2');},1500);return false;}
+    return true;
+  });
+}
+addEventListener('scroll',rvCheck,{passive:true});addEventListener('resize',rvCheck);
+function prepCards(){
+  if(RM) return;
+  [].forEach.call(document.querySelectorAll('.grid .card:not([data-phx])'),function(el){
+    el.dataset.phx=1;var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;
+    var idx=[].indexOf.call(el.parentNode.children,el);el.style.setProperty('--rd2',(idx%(innerWidth>900?4:2))*90+'ms');
+    el.classList.remove('rv');el.classList.add('phx-rv');rvList.push(el);
+  });
+  [].forEach.call(document.querySelectorAll('.cat-head:not(.seen)'),function(h){var r=h.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)h.classList.add('seen');});
+  rvCheck();
+}
+addEventListener('scroll',function(){[].forEach.call(document.querySelectorAll('.cat-head:not(.seen)'),function(h){var r=h.getBoundingClientRect();if(r.top<innerHeight*.8&&r.bottom>0)h.classList.add('seen');});},{passive:true});
+setTimeout(prepCards,300);
+var gridObs=new MutationObserver(function(){setTimeout(prepCards,50);});
+[].forEach.call(document.querySelectorAll('.grid'),function(g){gridObs.observe(g,{childList:true});});
+if(FINE&&!RM){
+  document.addEventListener('pointermove',function(e){
+    var c=e.target.closest&&e.target.closest('.grid .card');
+    document.querySelectorAll('.card.tilt').forEach(function(o){if(o!==c){o.classList.remove('tilt');o.style.transform='';}});
+    if(!c||c.classList.contains('phx-rv'))return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.classList.add('tilt');c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateZ(4px)';
+  },{passive:true});
+}
+
+/* ---------- button ripple ---------- */
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn');if(!b||RM)return;
+  var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';
+  sp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(sp);setTimeout(function(){sp.remove();},650);},{passive:true});
 
 watch(document);
 })();
