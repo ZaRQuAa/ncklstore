@@ -73,3 +73,4 @@ Currently 14 products (keyboards, mice, controllers & other devices):
 - Per-product look (colour, word, hero photo) is the `LOOK` map; `CUT` lists transparent photos. A new product needs a PRODUCTS entry, a LOOK entry and three fx images.
 - Product page has a WhatsApp buy button with a ready message (`waText`), coupon included when valid.
 - Wheel opens 8 s after the first visit. Keyboards grid is always visible; CRT, loader, showcase and carousel were removed.
+- Added FIFINE AmpliTank Ampli1/SC1 (id ampli1, cat 'other', 149.99 / 229.99, 8 photos img/sc1-*.webp). Specs from fifinemicrophone.com + official images; mic gain is the spec table's >45 dB (an infographic says 50 dB). share/*.jpg regenerated in the slider look.
